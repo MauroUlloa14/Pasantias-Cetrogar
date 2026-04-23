@@ -1,0 +1,670 @@
+/* 1. VARIABLES Y RESET */
+:root {
+    --azul-cetrogar: #0047AB; 
+    --naranja-cetrogar: #FF8800;
+    --blanco-puro: #ffffff;
+    --gris-fondo: #f8f9fa;
+    --texto-oscuro: #333333;
+    --sombra-suave: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--gris-fondo);
+    color: var(--texto-oscuro); 
+}
+
+main {
+    padding-top: 20px;
+}
+
+/* 2. ESTRUCTURA GLOBAL Y SECCIONES (1400px) */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 95%;
+    display: flex;
+    align-items: center;
+}
+
+/* Selector unificado para todas las secciones */
+main > div, 
+main > section,
+#sobre-cetrogar,
+#equipo,
+#servicios,
+#contactanos,
+#ubicacion {
+    max-width: 1400px;
+    width: 95%;
+    margin: 20px auto; 
+    background-color: var(--blanco-puro);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: var(--sombra-suave);
+    box-sizing: border-box;
+}
+
+/* Títulos con línea naranja */
+h2 {
+    position: relative;
+    padding-bottom: 10px;
+    text-align: center;
+    color: var(--azul-cetrogar);
+}
+
+h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background-color: var(--naranja-cetrogar);
+    border-radius: 2px;
+}
+
+/* 3. HEADER */
+.header-item {
+    background-color: var(--azul-cetrogar);
+    border-bottom: 4px solid var(--naranja-cetrogar);
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 10px 0;
+    width: 100%;
+}
+
+.header-left, .header-right { flex: 1; }
+
+.header-left h1 {
+    color: white;
+    margin: 0;
+    font-size: 1.3rem;
+    white-space: nowrap;
+}
+
+.header-center {
+    flex: 0; 
+    display: flex;
+    justify-content: center;
+}
+
+.logo-principal {
+    height: 55px; 
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.logo-principal:hover { transform: scale(1.05); }
+
+.header-right {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.li-items {
+    display: flex;
+    gap: 20px;
+}
+
+.li-items a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+    white-space: nowrap;
+}
+
+.li-items a:hover { color: var(--naranja-cetrogar); }
+
+/* 4. SECCIÓN SOBRE CETROGAR */
+.layout-sobre {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Divide en 2 columnas iguales */
+    gap: 50px;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.columna-imagen {
+    position: relative;
+}
+
+.img-principal-sucursal {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: var(--sombra-suave);
+    display: block;
+}
+
+/* El cuadrito naranja que pisa la foto */
+.badge-experiencia {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background-color: var(--naranja-cetrogar);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 10px 20px rgba(255, 136, 0, 0.3);
+}
+
+.badge-experiencia .años {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+/* --- GRID DE ESTADÍSTICAS --- */
+.grid-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.stat-item {
+    background-color: var(--gris-fondo);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    border-bottom: 3px solid var(--azul-cetrogar);
+}
+
+.stat-item h4 {
+    color: var(--naranja-cetrogar);
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.stat-item p {
+    font-size: 0.85rem;
+    margin: 5px 0 0 0;
+    font-weight: 600;
+}
+
+.columna-texto h3 {
+    font-size: 1.8rem;
+    color: var(--azul-cetrogar);
+    margin-bottom: 20px;
+}
+
+/* Responsivo para celulares */
+@media (max-width: 992px) {
+    .layout-sobre {
+        grid-template-columns: 1fr;
+    }
+    .badge-experiencia {
+        position: static;
+        margin-top: 20px;
+    }
+}
+
+/* 5. SECCIÓN SERVICIOS */
+.servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    padding: 20px;
+}
+
+.servicio-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--blanco-puro);
+    padding: 30px;
+    border-radius: 15px;
+    text-decoration: none;
+    color: var(--texto-oscuro);
+    border-top: 5px solid var(--naranja-cetrogar);
+    box-shadow: var(--sombra-suave);
+    transition: all 0.3s ease;
+}
+
+.servicio-card:hover {
+    transform: translateY(-10px);
+    background-color: var(--azul-cetrogar);
+    color: white;
+}
+.servicio-icono-container {
+    width: 70px;
+    height: 70px;
+    background-color: #fff5eb; /* Naranja muy clarito */
+    color: var(--naranja-cetrogar);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    margin: 0 auto 20px;
+    transition: all 0.3s ease;
+}
+
+.servicio-icono-container svg {
+    width: 35px;
+    height: 35px;
+}
+
+/* Efecto al pasar el mouse por la tarjeta */
+.servicio-card:hover .servicio-icono-container {
+    background-color: var(--naranja-cetrogar);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* El botón con la flecha animada */
+.boton-comprar-flecha {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--azul-cetrogar);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-top: 15px;
+    transition: gap 0.3s ease;
+}
+
+.servicio-card:hover .boton-comprar-flecha {
+    gap: 15px; /* La flecha se mueve a la derecha */
+    color: var(--naranja-cetrogar);
+}
+
+/* Asegurar que el h3 sea oscuro */
+.servicio-card h3 {
+    color: #1a1a1a;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* 6. SECCIÓN EQUIPO */
+.tarjeta-gerente {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    max-width: 800px; 
+    margin: 0 auto 40px auto;
+    padding: 30px;
+    background: #fdfdfd;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.foto-gerente-contenedor {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    overflow: hidden; /* Corta la imagen sobrante para que sea circular */
+    border: 4px solid var(--naranja-cetrogar);
+    flex-shrink: 0;
+    display: flex; /* Asegura centrado */
+    align-items: center;
+    justify-content: center;
+}
+
+.foto-gerente, .foto-miembro {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;      /* Llena el círculo sin estirar la imagen */
+    object-position: center;
+}
+
+.miembros-fila {
+    display: flex;
+    justify-content: center; 
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.miembro-item {
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #ffffff;
+    border: 1px solid #eee;
+    transition: all 0.2s;
+    width: 220px;
+    text-align: center;
+}
+
+.foto-contenedor {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--naranja-cetrogar);
+    display: flex; /* Asegura centrado */
+    align-items: center;
+    justify-content: center;
+}
+
+.miembro-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.miembro-nombre {
+    font-size: 1.2rem;       
+    font-weight: 850;       
+    color: #002d6b;         
+    margin-bottom: 8px;
+    letter-spacing: -0.5px; 
+    line-height: 1.2;
+    text-transform: capitalize; 
+    
+    /* Sombra de texto muy sutil para dar relieve */
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.5);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Si el nombre es muy largo, pone "..." */
+}
+
+
+
+.tarjeta-gerente h3 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    margin-bottom: 5px;
+    letter-spacing: -1px;
+}
+
+
+.miembro-rol-badge {
+    text-transform: uppercase; 
+    font-size: 0.75rem;
+    letter-spacing: 1px;       
+    padding: 6px 15px;
+    border: 1px solid rgba(0, 71, 171, 0.1); 
+}
+
+/* --- SECCIÓN FORMULARIO --- */
+.seccion-formulario {
+    max-width: 1400px;
+    margin: 40px auto;
+}
+
+.subtitulo-form {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.formulario-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.fila-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.grupo-input {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.grupo-input label {
+    font-weight: 600;
+    color: var(--azul-cetrogar);
+    font-size: 0.9rem;
+}
+
+.grupo-input input, 
+.grupo-input textarea {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.grupo-input input:focus, 
+.grupo-input textarea:focus {
+    outline: none;
+    border-color: var(--naranja-cetrogar);
+    box-shadow: 0 0 0 3px rgba(255, 136, 0, 0.1);
+}
+
+.boton-enviar {
+    background-color: var(--naranja-cetrogar);
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 10px;
+}
+
+.boton-enviar:hover {
+    background-color: #e67a00;
+    transform: translateY(-2px);
+}
+.boton-enviar-wa {
+    background-color: #25d366; /* Verde WhatsApp */
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2);
+}
+
+.boton-enviar-wa:hover {
+    background-color: #128c7e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(37, 211, 102, 0.3);
+}
+
+/* Responsividad para el formulario */
+@media (max-width: 600px) {
+    .fila-inputs {
+        grid-template-columns: 1fr;
+    }
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 450px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 8. FOOTER Y BOTÓN WHATSAPP */
+.main-footer {
+    background-color: var(--azul-cetrogar);
+    color: white;
+    padding: 60px 0 20px 0; /* Más aire arriba para despegar de las secciones */
+    margin-top: 40px;
+    border-top: 5px solid var(--naranja-cetrogar);
+    width: 100%;
+}
+
+.footer-content {
+    max-width: 1400px; /* Ajustado al ancho de tu proyecto */
+    margin: 0 auto;
+    width: 95%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.footer-logo h2 {
+    margin: 0;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    color: white; /* Aseguramos que sea blanco */
+}
+
+/* Quitamos la línea naranja de los h2 dentro del footer para que no se vea raro */
+.footer-logo h2::after {
+    display: none;
+}
+
+.footer-logo p {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-top: 5px;
+}
+
+.footer-copy {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    max-width: 1400px;
+    margin: 20px auto 0 auto;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background-color: #25d366;
+    color: #FFF; /* Esto le da color al SVG */
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    z-index: 2000; /* Aseguramos que esté por encima de todo */
+    transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    background-color: #128c7e;
+}
+
+/* 9. RESPONSIVIDAD */
+@media (max-width: 768px) {
+    .contenido-trayectoria, .contact-grid { grid-template-columns: 1fr; }
+    .tarjeta-gerente { flex-direction: column; text-align: center; }
+}
+@media (max-width: 992px) {
+    .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .header-flex {
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    .li-items {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Ajustes generales de secciones */
+    main > div, main > section, #sobre-cetrogar, #equipo, #servicios, #contactanos {
+        padding: 20px; 
+        margin: 10px auto;
+    }
+
+    /* Sección Sobre Cetrogar */
+    .layout-sobre {
+        grid-template-columns: 1fr; /* Una sola columna */
+        gap: 20px;
+    }
+
+    .badge-experiencia {
+        position: relative;
+        right: 0;
+        bottom: 0;
+        margin: 15px auto 0;
+        width: fit-content;
+    }
+
+    /* Sección Equipo */
+    .tarjeta-gerente {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .foto-gerente-contenedor {
+        width: 150px; /* Foto más pequeña en móvil */
+        height: 150px;
+    }
+
+    .tarjeta-gerente h3 {
+        font-size: 1.6rem; /* Título más pequeño */
+    }
+
+    .miembros-fila {
+        gap: 15px;
+    }
+
+    .miembro-item {
+        width: 100%; /* Las tarjetas ocupan el ancho disponible */
+        max-width: 280px;
+    }
+
+    /* Sección Servicios */
+    .servicios-grid {
+        grid-template-columns: 1fr; /* Una tarjeta por fila en móviles pequeños */
+    }
+
+    /* Botón WhatsApp */
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+/* Ajustes para pantallas extra pequeñas */
+@media (max-width: 480px) {
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    .header-left h1 {
+        font-size: 1.1rem;
+    }
+
+    .boton-enviar, .boton-enviar-wa {
+        font-size: 1rem;
+        padding: 12px;
+    }
+}
